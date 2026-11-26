@@ -59,6 +59,7 @@ export function LoginPage() {
         </form>
       )}
       {message && <p className="login-message">{message}</p>}
+      <a href="/password-reset">비밀번호를 잊으셨나요?</a> {/* ✅ 재설정은 로그인 전 기능 */}
     </div>
   );
 }

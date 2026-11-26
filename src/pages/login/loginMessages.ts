@@ -36,6 +36,29 @@ export function toMessage(e: LoginError): string {
       return '인증번호 유효 시간(10분)이 지났습니다. 다시 받으세요.';
     case 'mfa_resend_too_soon':
       return '인증번호는 10분 안에 다시 받을 수 없습니다. 받은 번호를 입력하세요.';
+    // ✅ 실제로는 AD 오류가 일반 문구("시스템 관리자에게 문의하세요")로만 보였고, ELK에서 data 773을 찾음
+    // 📘 개선안: AD 세부 오류를 구분해 안내
+    case 'ad_password_must_change':
+      return 'AD에서 비밀번호 변경이 필요합니다. 시스템 관리자에게 문의하세요.';
+    case 'ad_password_expired':
+      return 'AD 비밀번호가 만료되었습니다. 시스템 관리자에게 문의하세요.';
+    case 'ad_account_locked':
+      return 'AD 계정이 잠겼습니다. 시스템 관리자에게 문의하세요.';
+    // 비밀번호 변경·재설정 (✅)
+    case 'password_same_as_current':
+      return '현재 비밀번호와 같은 비밀번호는 쓸 수 없습니다.';
+    case 'current_password_invalid':
+      return '현재 비밀번호가 올바르지 않습니다.';
+    case 'ad_password_change_not_supported':
+      return '직원 계정(AD) 비밀번호는 이 화면에서 바꿀 수 없습니다.';
+    case 'password_policy':
+      return '비밀번호 규칙에 맞지 않습니다.';
+    case 'reset_invalid':
+      return '인증 정보가 올바르지 않습니다.';
+    case 'reset_code_expired':
+      return '인증번호가 만료되었습니다. 처음부터 다시 진행하세요.';
+    case 'reset_code_locked':
+      return '인증번호를 여러 번 틀렸습니다. 처음부터 다시 진행하세요.';
     case 'invalid_request':
       return '아이디와 비밀번호를 입력하세요.'; // 400 — 필수 값 누락 (Q25)
     default:

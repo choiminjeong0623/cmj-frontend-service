@@ -11,6 +11,8 @@
 | `pages/login/LoginPage.tsx` | 직원(AD)/외부 사용자 구분, 로그인 → MFA 인증번호 → 포털 메인, 재발송 | ✅ Q18·Q19·Q23 |
 | `pages/login/loginMessages.ts` | 실패 이유별 메시지 (아이디·비밀번호 묶음, 남은 횟수, 잠금 시간, 인사 상태) | ✅ Q18 |
 | `pages/main/PortalMainPage.tsx` | 공지·바로가기·내 정보 요약 | ✅ Q20 (영역), ⚠️ API는 예시 |
+| `pages/mypage/ChangePasswordPage.tsx` | 비밀번호 변경: 현재·새·확인 3칸, 현재와 같으면 화면에서 막음(서버도 확인) | ✅ |
+| `pages/login/PasswordResetPage.tsx` | 비밀번호 재설정: 이메일/문자 선택 → 아이디·이메일·TIN·휴대전화·생년월일 → 인증 → 새 비밀번호 | ✅ (같은 응답 문구는 📘) |
 | `pages/sample/TaxpayerSearchPage.tsx` | 세션 코드가 하나도 없는 업무 화면 예시 | 📘 Q17 (가상 화면) |
 
 ## 실행 (검증 안 됨)
