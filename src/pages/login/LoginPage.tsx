@@ -1,6 +1,7 @@
 // 로그인 화면 (✅ 퍼블리싱 + 화면 기능·API 연결을 본인이 맡음, Q18)
-// 흐름: 아이디·비밀번호 → (MFA 대상이면) 인증번호 입력 → 같은 토큰 요청에 mfa_code 를 붙여 다시 보냄 → afterLogin → 포털 메인
-// - 토큰 요청은 gateway 를 거쳐 auth-server 의 /oauth2/token (커스텀 grant). 클라이언트 인증은 gateway 가 대신 붙임
+// 흐름: 아이디·비밀번호 → (MFA 대상이면) 인증번호 입력 → 같은 로그인 요청에 mfaCode 를 붙여 다시 보냄 → afterLogin → 포털 메인
+// - 로그인 요청은 gateway 를 거쳐 auth-server 에 만든 로그인 API(/api/auth/login)로 감 (🟩 2026-11-26)
+//   ⚠️ 실제 주소·요청 모양은 예시
 // - 실패 이유는 서버가 코드로 내려주고, 화면은 loginMessages 로 이유별 문구를 고름
 // ⚠️ 예시 코드 (TIN 로그인·다국어 전환·비밀번호 재설정 연결은 생략)
 import { useState } from 'react';
@@ -8,8 +9,6 @@ import { useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { afterLogin } from '@cmj/frontend-common';
 import { LoginError, toMessage } from './loginMessages';
-
-const GRANT_LOGIN = 'urn:cmj:params:oauth:grant-type:login';
 
 export function LoginPage() {
   const [params] = useSearchParams();
@@ -23,11 +22,10 @@ export function LoginPage() {
   );
 
   async function requestToken(withMfa: boolean) {
-    const form = new URLSearchParams({ grant_type: GRANT_LOGIN, username, password, login_type: loginType });
-    if (withMfa) form.set('mfa_code', mfaCode);
+    const body = { loginId: username, password, loginType, mfaCode: withMfa ? mfaCode : undefined };
     try {
-      const { data } = await axios.post('/oauth2/token', form);
-      await afterLogin(data.access_token); // 항상 포털 메인으로
+      const { data } = await axios.post('/api/auth/login', body); // JSON 본문
+      await afterLogin(data.accessToken); // 항상 포털 메인으로
     } catch (err) {
       const body = (axios.isAxiosError(err) ? err.response?.data : null) as LoginError | null;
       if (body?.error === 'mfa_required') {
