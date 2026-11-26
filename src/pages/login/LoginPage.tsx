@@ -54,7 +54,7 @@ export function LoginPage() {
         <form onSubmit={(e) => { e.preventDefault(); requestToken(true); }}>
           <input value={mfaCode} onChange={(e) => setMfaCode(e.target.value)} maxLength={6} placeholder="인증번호 6자리" />
           <button type="submit">확인</button>
-          {/* 재발송 = mfa_code 없이 다시 요청. 10분 안이면 서버가 mfa_resend_too_soon 으로 막음 (✅ Q19) */}
+          {/* 재발송 = mfaCode 없이 다시 요청. 10분 안이면 서버가 mfa_resend_too_soon 으로 막음 (✅ Q19) */}
           <button type="button" onClick={() => requestToken(false)}>인증번호 다시 받기</button>
         </form>
       )}
